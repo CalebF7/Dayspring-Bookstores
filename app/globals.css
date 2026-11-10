@@ -2,41 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Smooth scrolling ─── */
 html {
   scroll-behavior: smooth;
 }
 
+/* ─── Design Tokens ─── */
 :root {
   --background: #0B0B0C;
-  --foreground: #ffffff;
+  --foreground: #F4F1EA;
 
   /* Brand Colors */
-  --color-amber: #F97316;
-  /* Vibrant Orange (Updated to match logo) */
+  --color-amber: #E8822A;
+  --color-amber-gold: #D4A853;
   --color-charcoal: #0B0B0C;
-
-  /* System Colors */
   --color-surface: #1A1A1B;
   --color-surface-hover: #262627;
+  --color-parchment: #F4F1EA;
 }
 
+/* ─── Base Typography ─── */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── Display headings use Cormorant Garamond ─── */
 h1,
 h2,
-h3,
+h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
 h4,
 h5,
 h6 {
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
 }
 
-/* Custom Utilities */
+/* ─── Selection ─── */
+::selection {
+  background: rgba(232, 130, 42, 0.25);
+  color: #E8822A;
+}
+
+/* ─── Glassmorphism utilities ─── */
 .glass-panel {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(10px);
@@ -44,88 +57,118 @@ h6 {
 }
 
 .glass-nav {
-  background: rgba(11, 11, 12, 0.7);
-  backdrop-filter: blur(12px);
+  background: rgba(11, 11, 12, 0.75);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
+/* ─── Grain / noise texture overlay ─── */
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 1;
+}
 
-  to {
-    transform: translateX(-50%);
-  }
+/* ─── Marquee animations (slowed to 60s for readability) ─── */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
 .animate-scroll {
-  animation: scroll 40s linear infinite;
+  animation: scroll 60s linear infinite;
 }
 
 @keyframes scroll-reverse {
-  from {
-    transform: translateX(50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+  from { transform: translateX(50%); }
+  to   { transform: translateX(0); }
 }
 
 .animate-scroll-reverse {
-  animation: scroll-reverse 40s linear infinite;
+  animation: scroll-reverse 60s linear infinite;
 }
 
+.animate-scroll:hover,
+.animate-scroll-reverse:hover {
+  animation-play-state: paused;
+}
 
-
+/* ─── Spinner ─── */
 @keyframes spinner {
-  0% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.15;
-  }
+  0%   { opacity: 1; }
+  100% { opacity: 0.15; }
 }
 
 .animate-spinner {
   animation: spinner 0.8s linear infinite;
 }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
+/* ─── Scroll indicator bounce ─── */
+@keyframes bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.animate-bounce-y {
+  animation: bounce-y 1.6s ease-in-out infinite;
 }
 
-/* Hide scrollbar for IE, Edge and Firefox */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
+/* ─── Ambient glow pulse ─── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.6; }
 }
 
-@keyframes ios-spinner {
-  0% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.15;
-  }
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
 }
 
-.animate-ios-spinner {
-  animation: ios-spinner 1.2s linear infinite;
+/* ─── Float-in ─── */
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Added utility for larger text */
-.text-lg {
-  font-size: 0.9rem;
-  line-height: 1rem;
+.animate-float-in {
+  animation: float-in 0.6s ease-out forwards;
+}
+
+/* ─── Scrollbar hide ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Amber glow on focused inputs ─── */
+.input-amber-glow:focus {
+  outline: none;
+  border-color: rgba(232, 130, 42, 0.5);
+  box-shadow: 0 0 0 3px rgba(232, 130, 42, 0.12), inset 0 1px 2px rgba(0,0,0,0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ─── Amber glow text ─── */
+.text-amber-glow {
+  text-shadow: 0 0 40px rgba(232, 130, 42, 0.4);
+}
+
+/* ─── Book card ambient hover glow ─── */
+.book-card-glow {
+  position: relative;
+}
+.book-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(232, 130, 42, 0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.book-card-glow:hover::after {
+  opacity: 1;
 }

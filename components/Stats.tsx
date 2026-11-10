@@ -10,8 +10,8 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   useEffect(() => {
     if (isInView) {
-      const duration = 2000;
-      const steps = 60;
+      const duration = 2200;
+      const steps = 70;
       const increment = value / steps;
       let current = 0;
 
@@ -32,10 +32,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return (
     <span
       ref={ref}
-      className="text-4xl md:text-5xl font-bold mb-2 inline-block bg-clip-text text-transparent"
+      className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-1 sm:mb-2 inline-block text-transparent bg-clip-text"
       style={{
-        backgroundImage:
-          'linear-gradient(135deg, #ffffff 0%, #e8e8e8 20%, #f5f5f5 40%, #c0c0c0 60%, #ffffff 80%, #d4d4d4 100%)',
+        backgroundImage: 'linear-gradient(135deg, #E8822A 0%, #D4A853 40%, #FBBF24 70%, #E8822A 100%)',
       }}
     >
       {`${count.toLocaleString()}${suffix}`}
@@ -43,38 +42,42 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-export default function Stats() {
-  const numericStats = [
-    { value: 5000,  suffix: '+', label: 'Books Available' },
-    { value: 25000, suffix: '+', label: 'Happy Readers'   },
-    { value: 15,    suffix: '+', label: 'Years Serving'   },
-    { value: 100,   suffix: '+', label: 'Categories'      },
-  ];
+const stats = [
+  { value: 5000, suffix: '+', label: 'Titles in Stock' },
+  { value: 25000, suffix: '+', label: 'Lives Touched' },
+  { value: 15, suffix: '+', label: 'Years of Light' },
+  { value: 100, suffix: '+', label: 'Categories' },
+];
 
+export default function Stats() {
   return (
-    <section className="py-20 border-y border-[#F97316]/20 bg-white/[0.06] backdrop-blur-sm relative overflow-hidden">
-      {/* Subtle ambient shimmer */}
+    <section className="py-12 sm:py-20 border-y border-[#E8822A]/15 bg-white/[0.03] backdrop-blur-sm relative overflow-hidden">
+      {/* Ambient shimmer */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse at 20% 50%, rgba(249,115,22,0.05) 0%, transparent 60%), radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.03) 0%, transparent 60%)',
+            'radial-gradient(ellipse at 20% 50%, rgba(232,130,42,0.06) 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, rgba(212,168,83,0.04) 0%, transparent 55%)',
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {numericStats.map((stat, index) => (
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-y-10 gap-x-4">
+          {stats.map((stat, index) => (
             <motion.div
               key={index}
-              className="text-center"
+              className="text-center relative"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
+              {/* Vertical divider between items on desktop */}
+              {index < stats.length - 1 && (
+                <div className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 h-12 w-px bg-gradient-to-b from-transparent via-[#E8822A]/25 to-transparent" />
+              )}
               <Counter value={stat.value} suffix={stat.suffix} />
-              <div className="text-xs font-semibold text-[#F97316] uppercase tracking-[0.25em] mt-3">
+              <div className="text-[11px] font-jakarta font-semibold text-[#E8822A] uppercase tracking-[0.28em] mt-3 opacity-80">
                 {stat.label}
               </div>
             </motion.div>

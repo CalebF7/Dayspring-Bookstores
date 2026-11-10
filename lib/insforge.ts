@@ -59,6 +59,8 @@ export interface Book {
   category: string;
   description: string;
   image: string;
+  author?: string;
+  price?: string;
 }
 
 
