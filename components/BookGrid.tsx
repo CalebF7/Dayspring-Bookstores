@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { Book } from '@/lib/insforge';
+import { Book } from '@/lib/supabase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getBooksAction } from '@/app/actions';
 import type { NewsletterBookshelfItem } from '@/components/ui/newsletter-bookshelf';

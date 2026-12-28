@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { insforge, Testimonial } from '@/lib/insforge';
+import { supabase, Testimonial } from '@/lib/supabase';
 import { Plus, Edit2, Trash2, X, Save, Quote } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Loader from '@/components/ui/Loader';
@@ -25,7 +25,7 @@ export default function TestimonialsTab({ searchQuery }: { searchQuery?: string 
  }, []);
 
  async function fetchTestimonials() {
- const { data } = await insforge.database.from('testimonials').select('*').order('created_at', { ascending: false });
+ const { data } = await supabase.from('testimonials').select('*').order('created_at', { ascending: false });
  if (data) setTestimonials(data as Testimonial[]);
  setLoading(false);
  }
@@ -45,7 +45,7 @@ export default function TestimonialsTab({ searchQuery }: { searchQuery?: string 
  if (!idToDelete) return;
  setDeleting(true);
  try {
- await insforge.database.from('testimonials').delete().eq('id', idToDelete);
+ await supabase.from('testimonials').delete().eq('id', idToDelete);
  fetchTestimonials();
  setDeleteModalOpen(false);
  } finally {
@@ -59,13 +59,13 @@ export default function TestimonialsTab({ searchQuery }: { searchQuery?: string 
  setSaving(true);
  try {
  if (selected.id) {
- const { data, error } = await insforge.database.from('testimonials').update(selected).eq('id', selected.id).select();
+ const { data, error } = await supabase.from('testimonials').update(selected).eq('id', selected.id).select();
  if (!error && data) {
  setTestimonials(prev => prev.map(t => t.id === selected.id ? (data[0] as Testimonial) : t));
  setModalOpen(false);
  }
  } else {
- const { data, error } = await insforge.database.from('testimonials').insert(selected).select();
+ const { data, error } = await supabase.from('testimonials').insert(selected).select();
  if (!error && data) {
  setTestimonials(prev => [data[0] as Testimonial, ...prev]);
  setModalOpen(false);

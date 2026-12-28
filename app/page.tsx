@@ -9,7 +9,7 @@ import Newsletter from '@/components/Newsletter';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { getBooksAction, getAboutContentAction } from '@/app/actions';
-import { Book, AboutContent } from '@/lib/insforge';
+import { Book, AboutContent } from '@/lib/supabase';
 
 export const revalidate = 60;
 

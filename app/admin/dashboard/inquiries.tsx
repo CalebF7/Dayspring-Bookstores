@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { insforge } from '@/lib/insforge';
+
 import { MessageSquare, CheckCircle, Circle, Mail, User, Clock, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getContactMessagesAction, deleteMessageAction, toggleMessageReadStatusAction } from '../actions';

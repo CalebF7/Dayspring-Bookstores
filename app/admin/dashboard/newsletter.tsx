@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { insforge, Subscriber } from '@/lib/insforge';
+import { Subscriber } from '@/lib/supabase';
 import { Mail, Calendar, Search, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import { getNewsletterSubscribersAction, deleteSubscriberAdminAction } from '../actions';
 import ConfirmationModal from './confirmation-modal';

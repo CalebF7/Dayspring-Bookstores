@@ -4,7 +4,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { BookOpen, Headphones, Heart } from 'lucide-react';
-import { AboutContent } from '@/lib/insforge';
+import { AboutContent } from '@/lib/supabase';
 
 const features = [
   {

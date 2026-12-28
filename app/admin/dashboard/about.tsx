@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, ChangeEvent } from 'react';
-import { insforge, AboutContent, BOOK_COVERS_BUCKET, getStorageKeyFromUrl } from '@/lib/insforge';
+import { supabase, AboutContent, BOOK_COVERS_BUCKET, getStorageKeyFromUrl } from '@/lib/supabase';
 import { Save, Upload, Edit3, Image as ImageIcon } from 'lucide-react';
 import Image from 'next/image';
 import ConfirmationModal from './confirmation-modal';
@@ -28,7 +28,7 @@ export default function AboutTab() {
  async function fetchContent() {
  try {
  // We use a fixed ID 'main' for the about section content
- const { data, error } = await insforge.database.from('about_content').select('*').eq('id', 'main').single();
+ const { data, error } = await supabase.from('about_content').select('*').eq('id', 'main').single();
 
  console.log('Fetched about data:', data);
  console.log('Fetch error:', error);
@@ -124,7 +124,7 @@ export default function AboutTab() {
  console.log('Saving content:', content);
 
  // Upsert the content width ID 'main'
- const result = await insforge.database.from('about_content').upsert({
+ const result = await supabase.from('about_content').upsert({
  id: 'main',
  imageUrl: content.imageUrl,
  caption: content.caption
@@ -139,7 +139,7 @@ export default function AboutTab() {
  if (originalImage && originalImage !== content.imageUrl) {
  const key = getStorageKeyFromUrl(originalImage);
  if (key) {
- await insforge.storage.from(BOOK_COVERS_BUCKET).remove(key);
+ await supabase.storage.from(BOOK_COVERS_BUCKET).remove([key]);
  }
  }
 

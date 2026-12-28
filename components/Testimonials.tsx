@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { insforge, Testimonial } from '@/lib/insforge';
+import { supabase, Testimonial } from '@/lib/supabase';
 import Loader from '@/components/ui/Loader';
 
 // Generate a consistent gradient avatar color from a string
@@ -34,7 +34,7 @@ export default function Testimonials() {
   useEffect(() => {
     async function fetchTestimonials() {
       try {
-        const { data, error } = await insforge.database.from('testimonials').select('*');
+        const { data, error } = await supabase.from('testimonials').select('*');
         if (error) console.error('Error fetching testimonials:', error);
         else if (data) setTestimonials(data as Testimonial[]);
       } catch (err) {

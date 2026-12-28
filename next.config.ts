@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'e66wnu63.us-west.insforge.app',
+        hostname: 'kvftwcejqjpsznilvorn.supabase.co',
       },
     ],
   },
