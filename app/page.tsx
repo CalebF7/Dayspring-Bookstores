@@ -33,11 +33,6 @@ export default async function Home() {
  };
  }
 
- console.log('Fetched books count:', books.length);
- if (books.length > 0) {
- console.log('First book sample:', books[0].title, books[0].image?.substring(0, 50));
- }
-
  return (
  <main className="min-h-screen bg-black text-white overflow-x-hidden selection:bg-amber/30 selection:text-amber">
  <Navbar />
