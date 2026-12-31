@@ -2,6 +2,7 @@ import dns from 'node:dns';
 import https from 'node:https';
 import zlib from 'node:zlib';
 import { createServerClient } from '@supabase/ssr';
+import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 if (typeof dns?.setDefaultResultOrder === 'function') {
@@ -105,6 +106,21 @@ async function nodeHttpsFetch(input: RequestInfo | URL, init?: RequestInit): Pro
 
     if (bodyBuf) req.write(bodyBuf);
     req.end();
+  });
+}
+
+export function createPublicServerSupabase() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    return null;
+  }
+
+  return createClient(supabaseUrl, supabaseKey, {
+    global: {
+      fetch: nodeHttpsFetch,
+    },
   });
 }
 

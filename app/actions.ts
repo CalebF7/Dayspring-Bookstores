@@ -1,6 +1,6 @@
 'use server';
 
-import { createServerSupabase } from '@/lib/supabase-server';
+import { createServerSupabase, createPublicServerSupabase } from '@/lib/supabase-server';
 
 async function performInsert(table: string, data: Record<string, any>) {
   try {
@@ -89,7 +89,10 @@ export async function subscribeToNewsletter(formData: FormData) {
 
   export async function getBooksAction(page: number = 1, limit: number = 8, category: string = 'all') {
       try {
-        const supabase = await createServerSupabase();
+        const supabase = createPublicServerSupabase();
+        if (!supabase) {
+          return { success: false, data: [] };
+        }
         const start = (page - 1) * limit;
         const end = start + limit - 1;
 
@@ -117,7 +120,10 @@ export async function subscribeToNewsletter(formData: FormData) {
 
   export async function getAboutContentAction() {
     try {
-      const supabase = await createServerSupabase();
+      const supabase = createPublicServerSupabase();
+      if (!supabase) {
+        return { success: false, data: null };
+      }
       const { data, error } = await supabase.from('about_content').select('*').eq('id', 'main').single();
       if (error || !data) {
         return { success: false, data: null };
