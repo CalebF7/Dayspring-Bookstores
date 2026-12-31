@@ -43,33 +43,28 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'py-3 bg-[#0B0B0C]/85 backdrop-blur-2xl border-b border-white/[0.06] shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
-            : 'py-5 bg-transparent'
+            ? 'py-3 bg-[#0B0B0C]/85 backdrop-blur-xl border-b border-white/[0.06]'
+            : 'py-5 bg-gradient-to-b from-[#0B0B0C]/80 to-transparent'
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center group relative">
-            {/* subtle radial shadow for legibility at top */}
-            <div className="absolute -inset-3 rounded-xl bg-black/40 blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none" />
+          <Link href="/" className="flex items-center group">
             <Image
               src="/new-logo.png"
               alt="Dayspring Logo"
               width={200}
               height={56}
               priority
-              className="h-11 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] relative z-10"
+              className="h-10 md:h-12 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
             />
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
             {navLinks.map((link) => {
               const isActive =
                 activeSection === link.href ||
@@ -78,17 +73,16 @@ export default function Navbar() {
               return (
                 <Link key={link.name} href={link.href} className="relative group py-2">
                   <span
-                    className={`text-[13px] font-semibold uppercase tracking-[0.15em] transition-colors duration-300 font-jakarta ${
+                    className={`text-xs font-medium uppercase tracking-[0.16em] transition-colors duration-200 font-sans ${
                       isActive
                         ? 'text-[#E8822A]'
-                        : 'text-white/60 group-hover:text-white'
+                        : 'text-[#F4F1EA]/70 group-hover:text-[#F4F1EA]'
                     }`}
                   >
                     {link.name}
                   </span>
-                  {/* Underline with amber glow */}
                   <span
-                    className={`absolute -bottom-0.5 left-0 h-[2px] bg-[#E8822A] rounded-full transition-all duration-300 shadow-[0_0_6px_rgba(232,130,42,0.6)] ${
+                    className={`absolute bottom-0 left-0 h-px bg-[#E8822A] transition-all duration-300 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
@@ -97,115 +91,80 @@ export default function Navbar() {
             })}
 
             {/* Shop Now CTA */}
-            <motion.a
+            <a
               href="#shop"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8822A] text-[#0B0B0C] font-bold text-[13px] uppercase tracking-[0.12em] shadow-[0_0_20px_rgba(232,130,42,0.25)] hover:shadow-[0_0_30px_rgba(232,130,42,0.4)] transition-all duration-300 font-jakarta"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8822A] hover:bg-[#D4A853] text-[#0B0B0C] font-semibold text-xs uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] font-sans"
             >
               <ShoppingBag size={14} />
               Shop Now
-            </motion.a>
-          </div>
+            </a>
+          </nav>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all"
+            className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-lg text-[#F4F1EA]/80 hover:text-[#F4F1EA] hover:bg-white/[0.06] transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
           >
-            <AnimatePresence mode="wait">
-              {isMobileMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X size={22} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu size={22} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      </motion.nav>
+      </header>
 
-      {/* Mobile Menu — full-screen immersive */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 z-30 bg-black/80 backdrop-blur-md md:hidden"
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-30 bg-black/75 backdrop-blur-sm md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
-            {/* Menu panel */}
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="fixed top-[68px] left-4 right-4 z-40 overflow-hidden md:hidden"
             >
-              <div className="bg-[#141415]/98 backdrop-blur-2xl rounded-2xl border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden">
-                {/* Decorative top amber line */}
-                <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#E8822A] to-transparent opacity-60" />
-
-                <div className="flex flex-col py-3">
-                  {navLinks.map((link, index) => {
+              <div className="bg-[#161618] rounded-2xl border border-white/[0.08] shadow-2xl overflow-hidden">
+                <div className="flex flex-col py-2">
+                  {navLinks.map((link) => {
                     const isActive =
                       activeSection === link.href ||
                       (link.href === '/' && activeSection === '/');
 
                     return (
-                      <motion.div
+                      <Link
                         key={link.name}
-                        initial={{ opacity: 0, x: -16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.3, delay: index * 0.06 }}
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`flex items-center justify-between px-6 py-4 font-sans text-sm font-medium tracking-wide transition-colors border-b border-white/[0.05] last:border-0 ${
+                          isActive
+                            ? 'text-[#E8822A] bg-[#E8822A]/[0.06]'
+                            : 'text-[#F4F1EA]/80 hover:text-[#F4F1EA] hover:bg-white/[0.04]'
+                        }`}
                       >
-                        <Link
-                          href={link.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={`flex items-center gap-3 px-6 py-4 font-jakarta text-[15px] font-semibold tracking-wide transition-all border-b border-white/[0.04] last:border-0 ${
-                            isActive
-                              ? 'text-[#E8822A] bg-[#E8822A]/[0.06]'
-                              : 'text-white/80 hover:text-white hover:bg-white/[0.04]'
-                          }`}
-                        >
-                          {isActive && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E8822A] shadow-[0_0_6px_#E8822A]" />
-                          )}
-                          {link.name}
-                        </Link>
-                      </motion.div>
+                        {link.name}
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#E8822A]" />
+                        )}
+                      </Link>
                     );
                   })}
 
-                  {/* Mobile Shop CTA */}
                   <div className="px-6 py-4">
                     <a
                       href="#shop"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#E8822A] text-[#0B0B0C] font-bold font-jakarta text-[14px] uppercase tracking-[0.12em] shadow-[0_0_20px_rgba(232,130,42,0.3)]"
+                      className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#E8822A] hover:bg-[#D4A853] text-[#0B0B0C] font-semibold font-sans text-xs uppercase tracking-[0.14em] transition-colors"
                     >
-                      <ShoppingBag size={16} />
+                      <ShoppingBag size={15} />
                       Shop Our Collection
                     </a>
                   </div>

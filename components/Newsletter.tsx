@@ -1,14 +1,10 @@
-
 'use client';
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle } from 'lucide-react';
 import { subscribeToNewsletter } from '@/app/actions';
 import Loader from '@/components/ui/Loader';
-
-// Tiny avatar stack for social proof
-const avatarColors = ['#E8822A', '#7C3AED', '#0EA5E9', '#10B981', '#F43F5E'];
 
 export default function Newsletter() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -30,127 +26,91 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="py-16 sm:py-28 relative z-10 overflow-hidden" style={{ background: '#0B0B0C' }}>
-      {/* Top amber radial glow */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse, rgba(232,130,42,0.1) 0%, transparent 65%)',
-        }}
-      />
-
+    <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-[#0B0B0C] border-t border-white/[0.06]">
       <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative"
-        >
-          {/* Card */}
-          <div
-            className="relative rounded-2xl sm:rounded-[2.5rem] overflow-hidden border p-6 sm:p-10 md:p-16 shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(26,26,27,0.95) 0%, rgba(20,20,21,0.98) 100%)',
-              borderColor: 'rgba(232,130,42,0.15)',
-              boxShadow: '0 0 60px rgba(232,130,42,0.06), 0 30px 80px rgba(0,0,0,0.6)',
-            }}
-          >
-            {/* Decorative top amber line */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[2px] bg-gradient-to-r from-transparent via-[#E8822A]/50 to-transparent" />
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.08] bg-[#161618] p-7 sm:p-12 md:p-16">
+          <div className="editorial-rule absolute top-0 left-0 right-0" />
 
-            <AnimatePresence mode="wait">
-              {status === 'success' ? (
-                <motion.div
-                  key="success-state"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  className="flex flex-col items-center justify-center py-6 text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 mb-6">
-                    <CheckCircle size={32} />
-                  </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                    You&apos;re In!
-                  </h3>
-                  <p className="text-[#F4F1EA]/50 font-jakarta font-light text-sm sm:text-base max-w-sm mx-auto">
-                    Welcome to our community of faith-driven readers. Weekly light, delivered.
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="form-state"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                >
-                  {/* Eyebrow */}
-                  <span className="inline-block font-jakarta text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E8822A] mb-4 sm:mb-5 opacity-80">
-                    ✦ &nbsp;Join the Community
+          <AnimatePresence mode="wait">
+            {status === 'success' ? (
+              <motion.div
+                key="success-state"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                className="flex flex-col items-center justify-center py-6 text-center"
+              >
+                <div className="w-14 h-14 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 mb-5">
+                  <CheckCircle size={28} />
+                </div>
+                <h3 className="font-display text-3xl font-semibold text-[#F4F1EA] mb-2">
+                  You&apos;re In!
+                </h3>
+                <p className="text-[#9E9A90] font-sans font-light text-sm sm:text-base max-w-sm mx-auto">
+                  Welcome to our community of faith-driven readers. Weekly light, delivered.
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="form-state"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <div className="flex items-center justify-center gap-3 mb-4">
+                  <span className="h-px w-6 bg-[#E8822A]/40" />
+                  <span className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#E8822A]">
+                    04 &mdash; Weekly Light
                   </span>
+                  <span className="h-px w-6 bg-[#E8822A]/40" />
+                </div>
 
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 sm:mb-4">
-                    Receive Weekly Light
-                  </h2>
-                  <p className="font-jakarta text-[#F4F1EA]/50 font-light text-sm sm:text-base mb-6 sm:mb-8 max-w-md mx-auto leading-relaxed">
-                    Devotionals, new arrivals, and curated picks — delivered every week to nourish your faith.
-                  </p>
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#F4F1EA] mb-3 sm:mb-4">
+                  Receive Weekly Light
+                </h2>
+                <p className="font-sans text-[#9E9A90] font-light text-sm sm:text-base mb-8 max-w-md mx-auto leading-relaxed">
+                  Devotionals, new arrivals, and curated reading picks &mdash; delivered every week to nourish your faith.
+                </p>
 
-                  {/* Social proof avatars */}
-                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6 sm:mb-8">
-                    <div className="flex -space-x-2">
-                      {avatarColors.map((color, i) => (
-                        <div
-                          key={i}
-                          className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-[#141415] flex items-center justify-center text-white text-[8px] sm:text-[9px] font-bold"
-                          style={{ background: color, zIndex: 5 - i }}
-                        />
-                      ))}
-                    </div>
-                    <span className="font-jakarta text-xs sm:text-[13px] text-[#F4F1EA]/45 font-light">
-                      Join <strong className="text-[#E8822A] font-semibold">25,000+</strong> readers already subscribed
-                    </span>
-                  </div>
+                <div className="max-w-lg mx-auto relative">
+                  <form
+                    action={handleNewsletterSubmit}
+                    className="relative flex flex-col sm:flex-row items-stretch sm:items-center w-full gap-3"
+                  >
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Enter your email address..."
+                      required
+                      disabled={status === 'loading'}
+                      className="w-full sm:flex-1 h-12 sm:h-13 rounded-full bg-[#0B0B0C] border border-white/[0.1] text-[#F4F1EA] placeholder-[#9E9A90]/50 focus:outline-none focus:border-[#E8822A]/60 transition-colors pl-5 sm:pl-6 pr-4 font-sans text-sm"
+                    />
+                    <button
+                      type="submit"
+                      disabled={status === 'loading'}
+                      className="w-full sm:w-auto flex-shrink-0 h-12 sm:h-13 px-7 rounded-full flex items-center justify-center gap-2 text-[#0B0B0C] font-semibold font-sans text-xs uppercase tracking-[0.12em] transition-all duration-200 bg-[#E8822A] hover:bg-[#D4A853] disabled:opacity-70 active:scale-[0.98] whitespace-nowrap"
+                    >
+                      {status === 'loading' ? (
+                        <Loader size={18} className="text-[#0B0B0C]" />
+                      ) : (
+                        <>
+                          Subscribe Free
+                          <ArrowRight size={15} />
+                        </>
+                      )}
+                    </button>
+                  </form>
 
-                  {/* Input + Button */}
-                  <div className="max-w-xl mx-auto relative">
-                    <form action={handleNewsletterSubmit} className="relative flex flex-col sm:flex-row items-stretch sm:items-center w-full gap-3">
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter your email address..."
-                        required
-                        disabled={status === 'loading'}
-                        className="w-full sm:flex-1 h-13 sm:h-14 rounded-full bg-white/[0.04] border border-white/10 text-white placeholder-white/25 focus:outline-none focus:border-[#E8822A]/50 focus:bg-white/[0.06] transition-all pl-5 sm:pl-6 pr-4 font-jakarta text-sm input-amber-glow shadow-inner"
-                      />
-                      <button
-                        type="submit"
-                        disabled={status === 'loading'}
-                        className="w-full sm:w-auto flex-shrink-0 h-13 sm:h-14 px-7 rounded-full flex items-center justify-center gap-2.5 text-[#0B0B0C] font-bold font-jakarta text-xs sm:text-sm uppercase tracking-[0.12em] shadow-lg z-10 transition-all duration-300 bg-[#E8822A] hover:bg-[#D4A853] disabled:opacity-70 hover:shadow-[0_0_30px_rgba(232,130,42,0.4)] whitespace-nowrap"
-                      >
-                        {status === 'loading' ? (
-                          <Loader size={18} className="text-[#0B0B0C]" />
-                        ) : (
-                          <>
-                            Subscribe Free
-                            <ArrowRight size={16} />
-                          </>
-                        )}
-                      </button>
-                    </form>
-
-                    {status === 'error' && (
-                      <p className="mt-4 text-red-400 text-xs font-jakarta text-center">
-                        {errorMessage || 'Failed to subscribe. Please try again.'}
-                      </p>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
+                  {status === 'error' && (
+                    <p className="mt-4 text-red-400 text-xs font-sans text-center">
+                      {errorMessage || 'Failed to subscribe. Please try again.'}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

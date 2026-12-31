@@ -93,7 +93,7 @@ function DashboardContent() {
  initial={{ opacity: 0, y: -50 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: -50 }}
- className="fixed top-6 right-6 z-[60] bg-[#F97316] text-black px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3"
+ className="fixed top-6 right-6 z-[60] bg-[#E8822A] text-[#0B0B0C] px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3"
  >
  <div className="bg-black/10 p-2 rounded-full">
  <Star className="w-5 h-5 text-black" />
@@ -174,7 +174,7 @@ function DashboardContent() {
 
  <div className="p-4 border-t border-white/5 space-y-4">
  <div className="flex items-center gap-3 pb-2">
- <div className="w-8 h-8 rounded-full bg-[#F97316] flex items-center justify-center text-black font-bold">
+ <div className="w-8 h-8 rounded-full bg-[#E8822A] flex items-center justify-center text-[#0B0B0C] font-semibold">
  {displayName ? displayName[0].toUpperCase() : 'A'}
  </div>
  <div>
@@ -194,10 +194,6 @@ function DashboardContent() {
 
  {/* Main Content */}
  <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#0B0B0C] relative p-4 md:p-8">
- {/* Background Glows */}
- <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#F97316]/5 rounded-full blur-[120px] pointer-events-none" />
- <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#F97316]/5 rounded-full blur-[120px] pointer-events-none" />
-
  <div className="relative z-10">
  <header className="flex flex-col md:flex-row md:justify-between md:items-center mb-4 md:mb-8 gap-3 md:gap-4">
  <div className="flex items-center gap-4">
@@ -220,7 +216,7 @@ function DashboardContent() {
  placeholder="Search..."
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="w-full md:w-64 bg-white/5 border border-white/5 rounded-full pl-10 pr-4 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#F97316]/50 transition-colors"
+ className="w-full md:w-64 bg-[#161618] border border-white/[0.08] rounded-full pl-10 pr-4 py-2 text-sm text-[#F4F1EA] placeholder-[#9E9A90]/50 focus:outline-none focus:border-[#E8822A]/60 transition-colors"
  />
  </div>
  </div>
@@ -280,22 +276,21 @@ function SidebarItem({ icon: Icon, label, active, onClick }: { icon: any, label:
  return (
  <button
  onClick={onClick}
- className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all duration-300 relative overflow-hidden group ${active
- ? 'bg-gradient-to-r from-[#F97316]/20 to-transparent text-[#F97316] -l-2 border-[#F97316]'
- : 'text-gray-400 hover:text-white hover:bg-white/5 -l-2 border-transparent'
+ className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 relative overflow-hidden group ${active
+ ? 'bg-[#E8822A]/12 text-[#E8822A] border border-[#E8822A]/25'
+ : 'text-[#9E9A90] hover:text-[#F4F1EA] hover:bg-white/[0.04] border border-transparent'
  }`}
  >
- <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/5 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
- <Icon className={`w-5 h-5 relative z-10 ${active ? 'text-[#F97316]' : 'group-hover:scale-110 transition-transform'}`} />
- <span className="font-display font-medium tracking-wide">{label}</span>
- {active && <motion.div layoutId="sidebar-active" className="ml-auto w-1 h-1 rounded-full bg-[#F97316]" />}
+ <Icon className={`w-5 h-5 relative z-10 ${active ? 'text-[#E8822A]' : ''}`} />
+ <span className="font-sans font-medium tracking-wide">{label}</span>
+ {active && <motion.div layoutId="sidebar-active" className="ml-auto w-1.5 h-1.5 rounded-full bg-[#E8822A]" />}
  </button>
  )
 }
 
 export default function DashboardPage() {
  return (
- <Suspense fallback={<div className="min-h-screen bg-[#0B0B0C] flex items-center justify-center text-[#F97316]">Loading Ecosystem...</div>}>
+ <Suspense fallback={<div className="min-h-screen bg-[#0B0B0C] flex items-center justify-center text-[#E8822A]">Loading Ecosystem...</div>}>
  <DashboardContent />
  </Suspense>
  );

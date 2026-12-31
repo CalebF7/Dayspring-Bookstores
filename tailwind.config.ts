@@ -17,15 +17,16 @@ const config: Config = {
         "amber-light": "#FBBF24",
         // Neutrals
         charcoal: "#0B0B0C",
-        surface: "#1A1A1B",
-        "surface-hover": "#262627",
+        surface: "#161618",
+        "surface-hover": "#202023",
+        stone: "#9E9A90",
         // Parchment white — softer than #FFF for text
         parchment: "#F4F1EA",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
         display: ["var(--font-cormorant)", "Georgia", "serif"],
-        jakarta: ["var(--font-jakarta)", "ui-sans-serif", "system-ui"],
+        jakarta: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
       },
       animation: {
         scroll: "scroll 60s linear infinite",

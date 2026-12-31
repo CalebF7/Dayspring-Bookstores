@@ -1,10 +1,14 @@
-
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { BookOpen, Headphones, Heart } from 'lucide-react';
 import { AboutContent } from '@/lib/supabase';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const features = [
   {
@@ -33,56 +37,58 @@ interface AboutProps {
 }
 
 export default function About({ initialContent }: AboutProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const displayImage = initialContent?.imageUrl || DEFAULT_IMAGE;
   const displayCaption = initialContent?.caption || DEFAULT_CAPTION;
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.about-reveal', {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="py-16 sm:py-28 relative overflow-hidden grain-overlay"
-      style={{ background: 'linear-gradient(180deg, #0B0B0C 0%, #131210 50%, #0B0B0C 100%)' }}
+      className="py-20 sm:py-28 bg-[#0B0B0C] relative overflow-hidden"
     >
-      {/* Background warm glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse, rgba(232,130,42,0.05) 0%, transparent 65%)',
-        }}
-      />
-
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-24">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-20">
+          {/* Text Content */}
+          <div className="w-full lg:w-1/2">
+            <div className="about-reveal flex items-center gap-3 mb-5">
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#E8822A]">
+                01 &mdash; Our Story
+              </span>
+              <span className="h-px flex-1 max-w-[64px] bg-[#E8822A]/30" />
+            </div>
 
-          {/* ── Text Content ── */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2"
-          >
-            {/* Eyebrow */}
-            <span className="inline-block font-jakarta text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E8822A] mb-4 sm:mb-5 opacity-80">
-              ✦ &nbsp;About Us
-            </span>
-
-            <div className="mb-8 sm:mb-10">
-              {/* Split heading: small sans + large display serif */}
-              <p className="font-jakarta text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-white/40 mb-2">
-                Welcome to
-              </p>
-              <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-transparent bg-clip-text leading-[0.95] mb-5 sm:mb-6"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #E8822A 0%, #D4A853 60%, #E8822A 100%)',
-                }}
-              >
-                Dayspring
+            <div className="about-reveal mb-10">
+              <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-[#F4F1EA] leading-[1.02] mb-5">
+                Welcome to{' '}
+                <span className="italic font-normal text-[#E8822A]">Dayspring</span>
               </h2>
-              <p className="font-jakarta text-base sm:text-lg md:text-xl text-white/80 mb-4 sm:mb-5 font-light leading-relaxed">
+              <p className="font-sans text-base sm:text-lg text-[#F4F1EA]/85 mb-4 font-normal leading-relaxed">
                 Your trusted source for faith-based literature and spiritual resources.
               </p>
-              <p className="text-[#F4F1EA]/50 leading-relaxed text-sm sm:text-base font-light">
+              <p className="font-sans text-[#9E9A90] leading-relaxed text-sm sm:text-base font-light">
                 For over 15 years, Dayspring Bookstores has been illuminating paths and inspiring
                 hearts through carefully curated collections of Bibles, devotionals, children&apos;s
                 books, and spiritual guides. We believe every book has the power to transform lives
@@ -91,79 +97,50 @@ export default function About({ initialContent }: AboutProps) {
             </div>
 
             {/* Features */}
-            <div className="grid gap-5 sm:gap-7">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={index}
-                  className="flex items-start gap-5 group"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 + index * 0.12 }}
+            <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
+              {features.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="about-reveal flex items-start gap-4 py-5 group"
                 >
-                  <div className="relative flex-shrink-0 p-4 rounded-xl bg-[#E8822A]/10 text-[#E8822A] border border-[#E8822A]/20 group-hover:bg-[#E8822A]/18 transition-all duration-300">
-                    {/* Soft glow ring */}
-                    <div className="absolute inset-0 rounded-xl bg-[#E8822A]/10 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <feature.icon size={26} className="relative z-10" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#161618] border border-white/[0.08] group-hover:border-[#E8822A]/40 text-[#E8822A] flex items-center justify-center transition-colors duration-200">
+                    <feature.icon size={18} />
                   </div>
                   <div>
-                    <h4 className="font-jakarta text-white text-base font-bold mb-1 tracking-wide">
+                    <h4 className="font-sans text-[#F4F1EA] text-sm font-semibold mb-1 tracking-wide">
                       {feature.title}
                     </h4>
-                    <p className="text-[#F4F1EA]/45 text-sm leading-relaxed font-light">
+                    <p className="font-sans text-[#9E9A90] text-sm leading-relaxed font-light">
                       {feature.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* ── Image Content ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2 relative"
-          >
-            {/* Decorative amber arc behind image */}
-            <div
-              className="absolute -inset-4 rounded-[2.5rem] pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 80% 20%, rgba(232,130,42,0.12) 0%, transparent 60%)',
-              }}
-            />
-            {/* Thin amber border arc decoration */}
-            <div className="absolute -top-3 -right-3 w-32 h-32 rounded-tl-[3rem] border-t-2 border-r-2 border-[#E8822A]/30 pointer-events-none" />
-            <div className="absolute -bottom-3 -left-3 w-24 h-24 rounded-br-[2.5rem] border-b-2 border-l-2 border-[#D4A853]/20 pointer-events-none" />
-
-            <div className="aspect-[4/5] rounded-[2rem] overflow-hidden relative border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.6)] group">
+          {/* Image Content */}
+          <div className="about-reveal w-full lg:w-1/2 relative">
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden relative border border-white/[0.08] bg-[#161618] group">
               <Image
                 src={displayImage}
                 alt="About Dayspring"
                 fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              {/* Dark gradient for text */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/90 via-[#0B0B0C]/20 to-transparent" />
 
-              {/* Pull-quote card */}
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-6 sm:right-6">
-                <div className="bg-black/50 backdrop-blur-xl border border-white/[0.08] p-4 sm:p-6 rounded-2xl shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                  {/* Large amber quotation mark */}
-                  <span className="font-display text-4xl sm:text-5xl text-[#E8822A]/50 leading-none block -mb-1 sm:-mb-2 font-bold italic">
-                    &ldquo;
-                  </span>
-                  <p className="font-display text-white font-medium text-base sm:text-lg italic leading-snug">
-                    {displayCaption}
+              {/* Editorial caption */}
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7">
+                <div className="bg-[#0B0B0C]/75 backdrop-blur-md border border-white/[0.08] p-5 rounded-xl">
+                  <p className="font-display text-[#F4F1EA] font-medium text-lg sm:text-xl italic leading-snug">
+                    &ldquo;{displayCaption}&rdquo;
                   </p>
                 </div>
               </div>
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>

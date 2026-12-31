@@ -34,7 +34,7 @@ export default async function Home() {
  }
 
  return (
- <main className="min-h-screen bg-black text-white overflow-x-hidden selection:bg-amber/30 selection:text-amber">
+ <main className="min-h-screen bg-[#0B0B0C] text-[#F4F1EA] overflow-x-hidden selection:bg-amber/30 selection:text-amber">
  <Navbar />
  <Hero />
  <Stats />

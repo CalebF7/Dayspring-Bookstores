@@ -16,8 +16,9 @@ html {
   --color-amber: #E8822A;
   --color-amber-gold: #D4A853;
   --color-charcoal: #0B0B0C;
-  --color-surface: #1A1A1B;
-  --color-surface-hover: #262627;
+  --color-surface: #161618;
+  --color-surface-hover: #202023;
+  --color-stone: #9E9A90;
   --color-parchment: #F4F1EA;
 }
 
@@ -40,7 +41,32 @@ h3 {
 h4,
 h5,
 h6 {
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* ─── Editorial Hairlines & Masking ─── */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(244, 241, 234, 0.12) 20%, rgba(232, 130, 42, 0.25) 50%, rgba(244, 241, 234, 0.12) 80%, transparent 100%);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* ─── Respect Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll,
+  .animate-scroll-reverse,
+  .animate-bounce-y,
+  .animate-glow-pulse,
+  .animate-float-in {
+    animation: none !important;
+  }
 }
 
 /* ─── Selection ─── */

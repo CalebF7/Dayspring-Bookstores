@@ -98,17 +98,17 @@ export default function AdminLoginForm() {
  animate={{ opacity: 1, rotateY: 0 }}
  exit={{ opacity: 0, rotateY: -90 }}
  transition={{ duration: 0.5 }}
- className="bg-white/5 backdrop-blur-xl border border-white/5 p-6 sm:p-8 rounded-2xl shadow-2xl relative overflow-hidden"
+ className="bg-[#161618] border border-white/[0.08] p-6 sm:p-8 rounded-2xl shadow-2xl relative overflow-hidden"
  >
  <div className="text-center mb-8">
- <div className="w-16 h-16 bg-[#F97316]/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#F97316]/30">
- <CheckCircle className="h-8 w-8 text-[#F97316]" />
+ <div className="w-14 h-14 bg-[#E8822A]/15 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#E8822A]/30">
+ <CheckCircle className="h-7 w-7 text-[#E8822A]" />
  </div>
- <h2 className="text-xl md:text-2xl font-bold text-white mb-2">Verify Identity</h2>
- <p className="text-zinc-400 text-sm mb-4">Enter the code sent to <span className="text-white">{state.email}</span></p>
- <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/5 rounded-full">
- <div className={`w-1.5 h-1.5 rounded-full ${timer > 10 ? 'bg-[#F97316]' : 'bg-red-500'} animate-pulse`} />
- <span className={`text-[10px] font-mono font-bold tracking-widest ${timer > 10 ? 'text-gray-400' : 'text-red-400'}`}>
+ <h2 className="font-display text-2xl font-semibold text-[#F4F1EA] mb-2">Verify Identity</h2>
+ <p className="text-[#9E9A90] text-sm mb-4">Enter the code sent to <span className="text-[#F4F1EA]">{state.email}</span></p>
+ <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0B0B0C] border border-white/[0.08] rounded-full">
+ <div className={`w-1.5 h-1.5 rounded-full ${timer > 10 ? 'bg-[#E8822A]' : 'bg-red-500'} animate-pulse`} />
+ <span className={`text-[10px] font-mono font-bold tracking-widest ${timer > 10 ? 'text-[#9E9A90]' : 'text-red-400'}`}>
  EXPIRES IN {Math.floor(timer / 60)}:{(timer % 60).toString().padStart(2, '0')}
  </span>
  </div>
@@ -118,12 +118,12 @@ export default function AdminLoginForm() {
  <div className="flex justify-between gap-1 sm:gap-2">
  {otp.map((d, i) => (
  <input key={i} id={`otp-${i}`} type="text" maxLength={1} value={d} onChange={e => handleOtpChange(i, e.target.value)}
- className="w-10 h-12 sm:w-12 sm:h-14 bg-[#0B0B0C]/30 border border-white/5 rounded-lg text-center text-xl text-white focus:border-[#F97316] focus:outline-none transition-colors"
+ className="w-10 h-12 sm:w-12 sm:h-14 bg-[#0B0B0C] border border-white/[0.1] rounded-lg text-center text-xl text-[#F4F1EA] focus:border-[#E8822A] focus:outline-none transition-colors"
  />
  ))}
  </div>
  {verificationError && <p className="text-red-400 text-sm text-center">{verificationError}</p>}
- <button onClick={handleVerify} disabled={verifying} className="w-full bg-[#F97316] hover:bg-[#EA580C] text-black font-bold py-3 rounded-lg flex justify-center items-center gap-2">
+ <button onClick={handleVerify} disabled={verifying} className="w-full bg-[#E8822A] hover:bg-[#D4A853] text-[#0B0B0C] font-semibold py-3 rounded-full flex justify-center items-center gap-2 transition-colors">
  {verifying ? <Loader size={20} /> : 'Verify Code'}
  </button>
 
@@ -131,7 +131,7 @@ export default function AdminLoginForm() {
  <button 
  onClick={handleResend} 
  disabled={timer > 0 || resending}
- className={`text-xs uppercase tracking-widest font-bold transition-all ${timer > 0 ? 'text-white/20' : 'text-[#F97316] hover:text-white'}`}
+ className={`text-xs uppercase tracking-widest font-semibold transition-all ${timer > 0 ? 'text-white/20' : 'text-[#E8822A] hover:text-[#F4F1EA]'}`}
  >
  {resending ? 'Sending...' : timer > 0 ? `Resend in ${timer}s` : 'Resend Code'}
  </button>
@@ -150,25 +150,25 @@ export default function AdminLoginForm() {
  key="auth"
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
- className="bg-white/5 backdrop-blur-xl border border-white/5 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+ className="bg-[#161618] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
  >
  {/* Visual Toggle Header */}
- <div className="flex border-b border-white/5 ">
+ <div className="flex border-b border-white/[0.06]">
  <button
  type="button"
  onClick={() => setMode('register')}
- className={`flex-1 py-4 text-xs sm:text-sm font-medium tracking-wider transition-colors relative ${mode === 'register' ? 'text-[#F97316]' : 'text-gray-600 hover:text-gray-400'}`}
+ className={`flex-1 py-4 text-xs font-semibold tracking-[0.14em] transition-colors relative ${mode === 'register' ? 'text-[#E8822A]' : 'text-[#9E9A90] hover:text-[#F4F1EA]'}`}
  >
  NEW STAFF
- {mode === 'register' && <motion.div layoutId="tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F97316]" />}
+ {mode === 'register' && <motion.div layoutId="tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#E8822A]" />}
  </button>
  <button
  type="button"
  onClick={() => setMode('login')}
- className={`flex-1 py-4 text-xs sm:text-sm font-medium tracking-wider transition-colors relative ${mode === 'login' ? 'text-[#F97316]' : 'text-gray-600 hover:text-gray-400'}`}
+ className={`flex-1 py-4 text-xs font-semibold tracking-[0.14em] transition-colors relative ${mode === 'login' ? 'text-[#E8822A]' : 'text-[#9E9A90] hover:text-[#F4F1EA]'}`}
  >
  EXISTING STAFF
- {mode === 'login' && <motion.div layoutId="tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F97316]" />}
+ {mode === 'login' && <motion.div layoutId="tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#E8822A]" />}
  </button>
  </div>
 
@@ -207,15 +207,15 @@ export default function AdminLoginForm() {
  className="overflow-hidden"
  >
  <div className="space-y-2 mb-5">
- <label className="text-xs uppercase tracking-wider text-[#F97316] font-medium ml-1">Full Name</label>
+ <label className="text-[11px] uppercase tracking-[0.18em] text-[#9E9A90] font-medium ml-1">Full Name</label>
  <div className="relative group">
- <User className="absolute left-3 top-3 h-5 w-5 text-gray-600 group-focus-within:text-[#F97316] transition-colors" />
+ <User className="absolute left-3 top-3 h-5 w-5 text-[#9E9A90] group-focus-within:text-[#E8822A] transition-colors" />
  <input
  name="name"
  type="text"
  placeholder="Caleb"
  autoComplete="name"
- className="w-full bg-[#0B0B0C]/20 border border-white/5 rounded-lg py-3 pl-10 pr-4 text-white focus:border-[#F97316]/50 focus:outline-none transition-colors"
+ className="w-full bg-[#0B0B0C] border border-white/[0.1] rounded-xl py-3 pl-10 pr-4 text-[#F4F1EA] focus:border-[#E8822A]/60 focus:outline-none transition-colors"
  />
  </div>
  </div>
@@ -224,36 +224,36 @@ export default function AdminLoginForm() {
  </AnimatePresence>
 
  <div className="space-y-2">
- <label className="text-xs uppercase tracking-wider text-[#F97316] font-medium ml-1">Email Address</label>
+ <label className="text-[11px] uppercase tracking-[0.18em] text-[#9E9A90] font-medium ml-1">Email Address</label>
  <div className="relative group">
- <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-600 group-focus-within:text-[#F97316] transition-colors" />
+ <Mail className="absolute left-3 top-3 h-5 w-5 text-[#9E9A90] group-focus-within:text-[#E8822A] transition-colors" />
  <input
  name="email"
  type="email"
  required
  placeholder="staff@gmail.com"
  autoComplete="username"
- className="w-full bg-[#0B0B0C]/20 border border-white/5 rounded-lg py-3 pl-10 pr-4 text-white focus:border-[#F97316]/50 focus:outline-none transition-colors autofill-dark"
+ className="w-full bg-[#0B0B0C] border border-white/[0.1] rounded-xl py-3 pl-10 pr-4 text-[#F4F1EA] focus:border-[#E8822A]/60 focus:outline-none transition-colors autofill-dark"
  />
  </div>
  </div>
 
  <div className="space-y-2">
- <label className="text-xs uppercase tracking-wider text-[#F97316] font-medium ml-1">Password</label>
+ <label className="text-[11px] uppercase tracking-[0.18em] text-[#9E9A90] font-medium ml-1">Password</label>
  <div className="relative group">
- <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-600 group-focus-within:text-[#F97316] transition-colors" />
+ <Lock className="absolute left-3 top-3 h-5 w-5 text-[#9E9A90] group-focus-within:text-[#E8822A] transition-colors" />
  <input
  name="password"
  type={showPassword ? "text" : "password"}
  required
  placeholder="••••••••"
  autoComplete="current-password"
- className="w-full bg-[#0B0B0C]/20 border border-white/5 rounded-lg py-3 pl-10 pr-10 text-white focus:border-[#F97316]/50 focus:outline-none transition-colors autofill-dark"
+ className="w-full bg-[#0B0B0C] border border-white/[0.1] rounded-xl py-3 pl-10 pr-10 text-[#F4F1EA] focus:border-[#E8822A]/60 focus:outline-none transition-colors autofill-dark"
  />
  <button
  type="button"
  onClick={() => setShowPassword(!showPassword)}
- className="absolute right-1 top-1 p-2 text-gray-600 hover:text-white transition-colors focus:outline-none"
+ className="absolute right-1 top-1 p-2 text-[#9E9A90] hover:text-[#F4F1EA] transition-colors focus:outline-none"
  >
  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
  </button>
@@ -264,7 +264,7 @@ export default function AdminLoginForm() {
  <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-200 text-xs">{state.error}</div>
  )}
 
- <button disabled={isPending} className="w-full bg-[#F97316] hover:bg-[#EA580C] text-black font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all">
+ <button disabled={isPending} className="w-full bg-[#E8822A] hover:bg-[#D4A853] text-[#0B0B0C] font-semibold py-3.5 rounded-full flex items-center justify-center gap-2 transition-colors uppercase text-xs tracking-[0.12em]">
  {isPending ? <Loader size={20} /> : (
  <>
  <span>{mode === 'login' ? 'Sign In' : 'Continue'}</span>

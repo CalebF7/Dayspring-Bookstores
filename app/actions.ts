@@ -104,7 +104,7 @@ export async function subscribeToNewsletter(formData: FormData) {
         const { data, error } = await query;
 
       if (error) {
-        console.error('Fetch Books Error:', error);
+        console.warn('Fetch Books Warning:', error.message || error.code || 'Unable to fetch books');
         return { success: false, data: [] };
       }
 
